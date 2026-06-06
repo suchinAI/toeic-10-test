@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC Reading Part 5 實戰練習題</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .custom-shadow {
+      box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #EEF2F6 0%, #E3E9F1 100%);
+    }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col justify-between text-slate-800">
+
+  <!-- Header -->
+  <header class="w-full py-4 px-6 border-b border-slate-200/60 bg-white/70 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-200">
+          T
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-slate-900 tracking-tight">TOEIC Reading Part 5</h1>
+          <p class="text-xs text-slate-500 font-medium">Made by Su Chin</p>
+        </div>
+      </div>
+      <div id="header-progress" class="hidden text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+        進度：<span id="header-current-num">1</span> / 10
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-2xl">
+      
+      <!-- WELCOME SCREEN -->
+      <div id="welcome-screen" class="glass-effect rounded-3xl p-8 md:p-12 custom-shadow text-center transition-all duration-300">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-bold uppercase tracking-wider mb-4">實戰模擬</span>
+        <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-2 leading-tight">TOEIC Reading Part 5<br class="md:hidden">精選 10 題特訓</h2>
+        <p class="text-sm text-indigo-600 font-semibold mb-6">Made by Su Chin</p>
+        <p class="text-slate-600 mb-8 max-w-md mx-auto leading-relaxed">
+          本測驗精選 10 題多益常考閱讀單題（Part 5）。採用單題聚焦模式，請在輸入框中手動鍵入答案，提交後即可查看即時的深度語意解析。
+        </p>
+        
+        <div class="bg-indigo-50/50 rounded-2xl p-6 mb-8 text-left max-w-lg mx-auto border border-indigo-100/30">
+          <h3 class="font-bold text-indigo-900 mb-2 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            答題說明：
+          </h3>
+          <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+            <li>每頁僅顯示一題，以便專注思考。</li>
+            <li>您可以在輸入框手動輸入 <span class="font-semibold text-slate-800">選項（如：B）</span> 或 <span class="font-semibold text-slate-800">完整單字</span>。</li>
+            <li>點擊題目選項卡片亦可自動帶入答案。</li>
+          </ul>
+        </div>
+
+        <button id="start-btn" class="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-200 hover:shadow-indigo-300 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+          開始挑戰
+        </button>
+      </div>
+
+      <!-- QUIZ SCREEN (Initially Hidden) -->
+      <div id="quiz-screen" class="hidden space-y-6">
+        
+        <!-- Progress Bar Card -->
+        <div class="glass-effect rounded-2xl p-4 custom-shadow flex items-center justify-between space-x-4">
+          <div class="flex-grow">
+            <div class="flex justify-between text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">
+              <span>挑戰進度</span>
+              <span id="progress-text">第 1 題 / 共 10 題</span>
+            </div>
+            <div class="w-full bg-slate-200/60 h-2.5 rounded-full overflow-hidden">
+              <div id="progress-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-500 ease-out" style="width: 10%"></div>
+            </div>
+          </div>
+          <div class="bg-slate-100 px-3 py-2 rounded-xl text-center min-w-[70px]">
+            <p class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">目前得分</p>
+            <p class="text-lg font-black text-indigo-600" id="current-score-hud">0</p>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="glass-effect rounded-3xl p-6 md:p-8 custom-shadow transition-all duration-300">
+          
+          <!-- Question ID & Text -->
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-bold mb-3" id="q-number-label">Question 106</span>
+            <div class="text-lg md:text-xl font-bold text-slate-900 leading-relaxed" id="question-text">
+              Initial test results demonstrate that the newly installed heating system operates much more _____ than the previous model.
+            </div>
+          </div>
+
+          <!-- Options Render Area -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8" id="options-container">
+            <!-- Dynamic Injection -->
+          </div>
+
+          <!-- User Input & Submit Action Box -->
+          <div class="border-t border-slate-200/60 pt-6" id="input-container-box">
+            <label for="answer-input" class="block text-sm font-bold text-slate-700 mb-2">請在下方鍵入您的答案：</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-grow">
+                <input 
+                  type="text" 
+                  id="answer-input" 
+                  autocomplete="off"
+                  class="w-full px-5 py-4 bg-white border border-slate-300 rounded-2xl text-lg font-semibold placeholder-slate-400 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                  placeholder="輸入選項 A, B, C, D 或完整單字..."
+                />
+                <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                </div>
+              </div>
+              <button 
+                id="submit-btn" 
+                class="px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-all shadow-md active:scale-95 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2"
+              >
+                送出答案
+              </button>
+            </div>
+          </div>
+
+          <!-- FEEDBACK COMPONENT (Initially Hidden) -->
+          <div id="feedback-panel" class="hidden mt-6 pt-6 border-t border-slate-200/60 space-y-4 animate-[fadeIn_0.4s_ease-out]">
+            
+            <!-- Result Badge -->
+            <div class="flex items-center space-x-3 p-4 rounded-2xl" id="feedback-badge-container">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-white" id="feedback-badge-icon">
+                <!-- SVG Icon Dynamic -->
+              </div>
+              <div>
+                <h4 class="font-bold text-base" id="feedback-title">答對了！過關</h4>
+                <p class="text-xs" id="feedback-subtitle">您的答案符合正確解答</p>
+              </div>
+            </div>
+
+            <!-- Answers Comparison -->
+            <div class="grid grid-cols-2 gap-4 text-sm font-semibold">
+              <div class="bg-slate-100 p-3.5 rounded-xl">
+                <p class="text-xs text-slate-500 mb-0.5">您輸入的答案</p>
+                <p class="text-base font-black text-slate-700" id="feedback-user-ans">B</p>
+              </div>
+              <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-100">
+                <p class="text-xs text-emerald-600 mb-0.5">標準答案</p>
+                <p class="text-base font-black text-emerald-700" id="feedback-correct-ans">B. efficiently</p>
+              </div>
+            </div>
+
+            <!-- Concise Explanation -->
+            <div class="bg-indigo-50/40 border border-indigo-100/50 p-5 rounded-2xl">
+              <h5 class="font-bold text-indigo-900 mb-1.5 flex items-center text-sm">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 .364l-.707 .707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                解析說明
+              </h5>
+              <p class="text-sm text-slate-600 leading-relaxed" id="feedback-explanation">
+                修飾動詞 operates 應使用副詞，因此選擇 efficiently（高效地）。
+              </p>
+            </div>
+
+            <!-- Navigation Box -->
+            <div class="flex justify-end pt-2">
+              <button 
+                id="next-btn" 
+                class="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-100 hover:shadow-indigo-200 transition-all flex items-center justify-center space-x-2"
+              >
+                <span id="next-btn-text">下一題</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RESULTS SCREEN (Initially Hidden) -->
+      <div id="results-screen" class="hidden glass-effect rounded-3xl p-8 md:p-12 custom-shadow text-center transition-all duration-300">
+        <div class="w-24 h-24 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-indigo-100">
+          <svg class="w-12 h-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        
+        <h2 class="text-3xl font-black text-slate-900 mb-2">測驗完成！</h2>
+        <p class="text-slate-500 mb-6">您的 TOEIC Reading Part 5 實戰成果報告</p>
+
+        <!-- Score Ring / Stats Block -->
+        <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-6 max-w-sm mx-auto mb-8 grid grid-cols-2 gap-4">
+          <div class="border-r border-slate-200 text-center">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">答對題數</span>
+            <span class="text-3xl font-black text-indigo-600" id="final-correct-count">0</span>
+            <span class="text-slate-400 text-sm font-semibold">/ 10</span>
+          </div>
+          <div class="text-center">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">得分百分比</span>
+            <span class="text-3xl font-black text-emerald-600" id="final-percentage">0%</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Motivation message -->
+        <div class="max-w-md mx-auto mb-8">
+          <h4 class="font-bold text-lg text-slate-800 mb-2" id="feedback-motivation-title">表現評語</h4>
+          <p class="text-slate-600 text-sm leading-relaxed" id="feedback-motivation-desc">
+            正在分析您的測驗成果...
+          </p>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button id="restart-btn" class="px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-all shadow-md focus:outline-none">
+            重新挑戰
+          </button>
+          <button id="toggle-review-btn" class="px-8 py-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-2xl transition-all focus:outline-none">
+            檢視錯題解析
+          </button>
+        </div>
+
+        <!-- Review Section (Expandable) -->
+        <div id="review-section" class="hidden mt-10 text-left space-y-6 pt-8 border-t border-slate-200">
+          <h3 class="font-bold text-xl text-slate-900 mb-4">題目完整複習</h3>
+          <div class="space-y-4" id="review-list">
+            <!-- Dynamically populated review items -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center text-xs text-slate-400 border-t border-slate-200/40 bg-white/40">
+    <p>© 2026 TOEIC Reading Part 5 實戰練習題互動平台. Made by Su Chin.</p>
+  </footer>
+
+  <!-- Quiz Logic Script -->
+  <script>
+    // 10 Questions Data Array (Parsed and structured from user's upload)
+    const questions = [
+      {
+        id: 106,
+        text: "Initial test results demonstrate that the newly installed heating system operates much more _____ than the previous model.",
+        options: {
+          A: "efficiency",
+          B: "efficiently",
+          C: "efficient",
+          D: "efficiencies"
+        },
+        correctOption: "B",
+        correctText: "efficiently",
+        explanation: "修飾動詞 operates 應使用副詞，因此選擇 efficiently（高效地）。"
+      },
+      {
+        id: 107,
+        text: "Ms. Lin has acted as the interim director of operations _____ the former director retired in late August.",
+        options: {
+          A: "until",
+          B: "since",
+          C: "during",
+          D: "regarding"
+        },
+        correctOption: "B",
+        correctText: "since",
+        explanation: "主要子句使用現在完成式（has acted），表示自過去某個時間點持續到現在，空格處應填入引導時間副詞子句的連接詞 since（自從）。"
+      },
+      {
+        id: 108,
+        text: "The human resources department mandates that _____ reviewing the safety guidelines ensures a secure working environment.",
+        options: {
+          A: "thorough",
+          B: "thoroughness",
+          C: "thoroughly",
+          D: "through"
+        },
+        correctOption: "C",
+        correctText: "thoroughly",
+        explanation: "這裡 reviewing the safety guidelines 是動名詞片語作為 ensures 的主詞。由於動名詞保有動詞特質，且後方直接帶有受格 the safety guidelines，空格應填入副詞 thoroughly（徹底地）來修飾這個動名詞動作。"
+      },
+      {
+        id: 109,
+        text: "Among _____ selected to attend the international leadership summit were project manager David Vance and lead designer Sarah Jenkins.",
+        options: {
+          A: "whom",
+          B: "whose",
+          C: "those",
+          D: "they"
+        },
+        correctOption: "C",
+        correctText: "those",
+        explanation: "空格處為介係詞 Among 的受格，且後面接關係代名詞子句（who were）省略後的過去分詞片語 selected...。those selected 意為「那些被選中的人」。"
+      },
+      {
+        id: 110,
+        text: "The packaging for all products manufactured by EcoBite is constructed entirely from recycled materials and contains no _____ plastics.",
+        options: {
+          A: "artificial",
+          B: "deliberate",
+          C: "predictable",
+          D: "abrupt"
+        },
+        correctOption: "A",
+        correctText: "artificial",
+        explanation: "根據句意，包裝由回收材質製成，且不含任何「人造」塑膠（artificial plastics）。其餘選項意思不合（deliberate 刻意的、predictable 可預測的、abrupt 突然的）。"
+      },
+      {
+        id: 111,
+        text: "To remain competitive in the global market, the firm must _____ update its software infrastructure.",
+        options: {
+          A: "continual",
+          B: "continually",
+          C: "continues",
+          D: "continuation"
+        },
+        correctOption: "B",
+        correctText: "continually",
+        explanation: "空格位於助動詞 must 與主要動詞 update 之間，應填入副詞 continually（持續地）來修飾動詞 update。"
+      },
+      {
+        id: 112,
+        text: "The board of directors approved the merger _____ the significant financial risks highlighted in the quarterly report.",
+        options: {
+          A: "despite",
+          B: "unless",
+          C: "because",
+          D: "whereas"
+        },
+        correctOption: "A",
+        correctText: "despite",
+        explanation: "空格後方接名詞片語 \"the significant financial risks...\"，且前後文意呈現對立關係（儘管有顯著財務風險，董事會仍批准合併），因此選介係詞 despite（儘管）。"
+      },
+      {
+        id: 113,
+        text: "Providing _____ customer support is the primary objective of the newly formed client relations team.",
+        options: {
+          A: "exception",
+          B: "exceptionally",
+          C: "exceptional",
+          D: "except"
+        },
+        correctOption: "C",
+        correctText: "exceptional",
+        explanation: "空格修飾後方的名詞片語 customer support，應使用形容詞 exceptional（傑出的、卓越的）。"
+      },
+      {
+        id: 114,
+        text: "The venue coordinator asked that all attendees keep their questions strictly _____ to the topics discussed during the keynote address.",
+        options: {
+          A: "confined",
+          B: "accurate",
+          C: "willing",
+          D: "enclosed"
+        },
+        correctOption: "A",
+        correctText: "confined",
+        explanation: "固定片語 \"be confined to...\" 意為「局限於... / 限制在...」。句意為協調員要求所有與會者將問題嚴格限制在主題演講所討論的主題內。"
+      },
+      {
+        id: 115,
+        text: "_____ the final contract is signed by both parties, the marketing department will commence the promotional campaign.",
+        options: {
+          A: "Therefore",
+          B: "Once",
+          C: "Due to",
+          D: "In spite of"
+        },
+        correctOption: "B",
+        correctText: "Once",
+        explanation: "空格後引導一個完整的子句，需要一個連接詞。Once 作為連接詞，意為「一旦...就...」，符合上下文邏輯（一旦雙方簽署最終合約，行銷部門就會開始宣傳活動）。"
+      }
+    ];
+
+    // State Variables
+    let currentIndex = 0;
+    let score = 0;
+    let userSelections = []; // Store detailed response history: { questionId, typedAnswer, isCorrect, chosenOption }
+    let hasSubmittedCurrent = false;
+
+    // DOM Elements
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+    const headerProgress = document.getElementById('header-progress');
+    const headerCurrentNum = document.getElementById('header-current-num');
+
+    const startBtn = document.getElementById('start-btn');
+    const progressText = document.getElementById('progress-text');
+    const progressBar = document.getElementById('progress-bar');
+    const currentScoreHud = document.getElementById('current-score-hud');
+    
+    const qNumberLabel = document.getElementById('q-number-label');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    
+    const inputContainerBox = document.getElementById('input-container-box');
+    const answerInput = document.getElementById('answer-input');
+    const submitBtn = document.getElementById('submit-btn');
+    
+    const feedbackPanel = document.getElementById('feedback-panel');
+    const feedbackBadgeContainer = document.getElementById('feedback-badge-container');
+    const feedbackBadgeIcon = document.getElementById('feedback-badge-icon');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackSubtitle = document.getElementById('feedback-subtitle');
+    const feedbackUserAns = document.getElementById('feedback-user-ans');
+    const feedbackCorrectAns = document.getElementById('feedback-correct-ans');
+    const feedbackExplanation = document.getElementById('feedback-explanation');
+    const nextBtn = document.getElementById('next-btn');
+    const nextBtnText = document.getElementById('next-btn-text');
+
+    const finalCorrectCount = document.getElementById('final-correct-count');
+    const finalPercentage = document.getElementById('final-percentage');
+    const feedbackMotivationTitle = document.getElementById('feedback-motivation-title');
+    const feedbackMotivationDesc = document.getElementById('feedback-motivation-desc');
+    const restartBtn = document.getElementById('restart-btn');
+    const toggleReviewBtn = document.getElementById('toggle-review-btn');
+    const reviewSection = document.getElementById('review-section');
+    const reviewList = document.getElementById('review-list');
+
+    // Event Listeners
+    startBtn.addEventListener('click', startQuiz);
+    submitBtn.addEventListener('click', handleAnswerSubmission);
+    answerInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        handleAnswerSubmission();
+      }
+    });
+    nextBtn.addEventListener('click', proceedToNext);
+    restartBtn.addEventListener('click', restartQuiz);
+    toggleReviewBtn.addEventListener('click', toggleReviewSection);
+
+    // Core Functions
+    function startQuiz() {
+      welcomeScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      headerProgress.classList.remove('hidden');
+      currentIndex = 0;
+      score = 0;
+      userSelections = [];
+      hasSubmittedCurrent = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      hasSubmittedCurrent = false;
+
+      // Update Navigation & HUD Progress UI
+      headerCurrentNum.innerText = currentIndex + 1;
+      progressText.innerText = `第 ${currentIndex + 1} 題 / 共 ${questions.length} 題`;
+      const progressPercent = ((currentIndex + 1) / questions.length) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+      currentScoreHud.innerText = score;
+
+      // Question Texts
+      qNumberLabel.innerText = `Question ${q.id}`;
+      questionText.innerHTML = q.text.replace("_____", "<span class='px-3 py-1 mx-1 border-b-2 border-indigo-600 font-black text-indigo-600 bg-indigo-50/50 rounded-md' id='inline-blank'>_____</span>");
+
+      // Reset Inputs and Panels
+      answerInput.value = "";
+      answerInput.disabled = false;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      inputContainerBox.classList.remove('opacity-60');
+      feedbackPanel.classList.add('hidden');
+
+      // Render Multiple Choice Cards (Options)
+      optionsContainer.innerHTML = "";
+      Object.entries(q.options).forEach(([key, val]) => {
+        const optionCard = document.createElement('div');
+        optionCard.id = `option-card-${key}`;
+        optionCard.className = "flex items-center space-x-3 p-4 bg-white hover:bg-indigo-50/30 border border-slate-200/80 rounded-2xl cursor-pointer transition-all active:scale-98 group";
+        optionCard.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-100 flex items-center justify-center font-bold text-slate-600 group-hover:text-indigo-600 transition-colors text-sm shrink-0" id="option-badge-${key}">
+            ${key}
+          </div>
+          <div class="text-sm md:text-base font-semibold text-slate-700 group-hover:text-slate-900 transition-colors">
+            ${val}
+          </div>
+        `;
+        
+        // Auto-fill input when options are clicked
+        optionCard.addEventListener('click', () => {
+          if (!hasSubmittedCurrent) {
+            selectOption(key, val);
+          }
+        });
+        optionsContainer.appendChild(optionCard);
+      });
+
+      // Reset next button label on final question
+      if (currentIndex === questions.length - 1) {
+        nextBtnText.innerText = "完成測驗，看結果";
+      } else {
+        nextBtnText.innerText = "下一題";
+      }
+
+      // Auto-focus on text input for swift keyboard navigation
+      setTimeout(() => answerInput.focus(), 150);
+    }
+
+    function selectOption(key, val) {
+      // Highlight selection visually
+      Object.keys(questions[currentIndex].options).forEach(optKey => {
+        const card = document.getElementById(`option-card-${optKey}`);
+        const badge = document.getElementById(`option-badge-${optKey}`);
+        if (optKey === key) {
+          card.className = "flex items-center space-x-3 p-4 bg-indigo-50 border-2 border-indigo-600 rounded-2xl cursor-pointer transition-all active:scale-98 group";
+          badge.className = "w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white transition-colors text-sm shrink-0";
+        } else {
+          card.className = "flex items-center space-x-3 p-4 bg-white hover:bg-indigo-50/30 border border-slate-200/80 rounded-2xl cursor-pointer transition-all active:scale-98 group";
+          badge.className = "w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-100 flex items-center justify-center font-bold text-slate-600 group-hover:text-indigo-600 transition-colors text-sm shrink-0";
+        }
+      });
+
+      // Update text input
+      answerInput.value = `${key}. ${val}`;
+    }
+
+    function handleAnswerSubmission() {
+      if (hasSubmittedCurrent) return;
+
+      const rawInput = answerInput.value.trim();
+      if (!rawInput) {
+        alert("請先輸入答案或點選選項！");
+        return;
+      }
+
+      hasSubmittedCurrent = true;
+      const q = questions[currentIndex];
+      
+      // Parse User Answer to determine correctness
+      // Accept variations: "B", "b", "B. efficiently", "efficiently", etc.
+      const parsedAns = rawInput.toUpperCase().replace(/[().\s]/g, "");
+      let isCorrect = false;
+
+      // Checking if user matched option key (A/B/C/D) or the exact word (e.g. efficiently)
+      const userOnlyOptionKey = parsedAns.substring(0, 1);
+      const isLetterMatch = ["A", "B", "C", "D"].includes(userOnlyOptionKey) && (parsedAns.length === 1 || rawInput.toLowerCase().includes(q.options[userOnlyOptionKey].toLowerCase()));
+      const isWordMatch = rawInput.toLowerCase() === q.correctText.toLowerCase();
+
+      let matchedOption = "";
+      if (isLetterMatch) {
+        matchedOption = userOnlyOptionKey;
+        if (matchedOption === q.correctOption) isCorrect = true;
+      } else {
+        // Try word match
+        Object.entries(q.options).forEach(([k, v]) => {
+          if (rawInput.toLowerCase().includes(v.toLowerCase())) {
+            matchedOption = k;
+            if (k === q.correctOption) isCorrect = true;
+          }
+        });
+        if (!matchedOption && isWordMatch) {
+          isCorrect = true;
+          matchedOption = q.correctOption;
+        }
+      }
+
+      // If user typed some other text we couldn't match cleanly to A/B/C/D, keep what they typed
+      if (isCorrect) score++;
+
+      // Log answer
+      userSelections.push({
+        questionId: q.id,
+        typedAnswer: rawInput,
+        matchedOption: matchedOption || "?",
+        isCorrect: isCorrect
+      });
+
+      // Update UI elements to lock inputs
+      answerInput.disabled = true;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      inputContainerBox.classList.add('opacity-60');
+
+      // Inline Blank Replacement Highlight
+      const blankEl = document.getElementById('inline-blank');
+      if (blankEl) {
+        blankEl.innerText = q.options[q.correctOption];
+        if (isCorrect) {
+          blankEl.className = "px-3 py-1 mx-1 border-b-2 border-emerald-600 font-black text-emerald-600 bg-emerald-50 rounded-md";
+        } else {
+          blankEl.className = "px-3 py-1 mx-1 border-b-2 border-rose-600 font-black text-rose-600 bg-rose-50 rounded-md";
+        }
+      }
+
+      // Render Visual Feedback on Option Cards
+      Object.keys(q.options).forEach(optKey => {
+        const card = document.getElementById(`option-card-${optKey}`);
+        const badge = document.getElementById(`option-badge-${optKey}`);
+        
+        if (optKey === q.correctOption) {
+          // Highlight correct answer in green
+          card.className = "flex items-center space-x-3 p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl transition-all";
+          badge.className = "w-8 h-8 rounded-xl bg-emerald-500 flex items-center justify-center font-bold text-white text-sm shrink-0";
+        } else if (optKey === matchedOption && !isCorrect) {
+          // Highlight incorrect selection in red
+          card.className = "flex items-center space-x-3 p-4 bg-rose-50 border-2 border-rose-400 rounded-2xl transition-all";
+          badge.className = "w-8 h-8 rounded-xl bg-rose-500 flex items-center justify-center font-bold text-white text-sm shrink-0";
+        } else {
+          // Fade others
+          card.className = "flex items-center space-x-3 p-4 bg-slate-50/50 border border-slate-200/50 rounded-2xl opacity-50 transition-all";
+          badge.className = "w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center font-bold text-slate-400 text-sm shrink-0";
+        }
+      });
+
+      // Populating the Dynamic Feedback Panel
+      feedbackUserAns.innerText = rawInput;
+      feedbackCorrectAns.innerText = `(${q.correctOption}) ${q.correctText}`;
+      feedbackExplanation.innerText = q.explanation;
+
+      if (isCorrect) {
+        feedbackBadgeContainer.className = "flex items-center space-x-3 p-4 bg-emerald-50 border border-emerald-100 rounded-2xl";
+        feedbackBadgeIcon.className = "w-8 h-8 rounded-full flex items-center justify-center bg-emerald-500 text-white shrink-0";
+        feedbackBadgeIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>`;
+        feedbackTitle.className = "font-bold text-base text-emerald-800";
+        feedbackTitle.innerText = "答對了！過關";
+        feedbackSubtitle.className = "text-xs text-emerald-600";
+        feedbackSubtitle.innerText = "語法概念正確，做得很好！";
+      } else {
+        feedbackBadgeContainer.className = "flex items-center space-x-3 p-4 bg-rose-50 border border-rose-100 rounded-2xl";
+        feedbackBadgeIcon.className = "w-8 h-8 rounded-full flex items-center justify-center bg-rose-500 text-white shrink-0";
+        feedbackBadgeIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+        feedbackTitle.className = "font-bold text-base text-rose-800";
+        feedbackTitle.innerText = "答錯囉，再接再厲！";
+        feedbackSubtitle.className = "text-xs text-rose-600";
+        feedbackSubtitle.innerText = "別灰心，詳讀下方解析並掌握此題型。";
+      }
+
+      feedbackPanel.classList.remove('hidden');
+      
+      // Auto-smooth scroll to feedback on mobile
+      setTimeout(() => {
+        feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    // Proceed Navigation
+    function proceedToNext() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showFinalResults();
+      }
+    }
+
+    // Results Summary Screen
+    function showFinalResults() {
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+      headerProgress.classList.add('hidden');
+
+      finalCorrectCount.innerText = score;
+      const pct = Math.round((score / questions.length) * 100);
+      finalPercentage.innerText = `${pct}%`;
+
+      // Determine Motivation Text
+      let title = "";
+      let desc = "";
+      if (pct === 100) {
+        title = "完美制霸！金色證書級文法實力 🌟";
+        desc = "太厲害了！您答對了所有題目。對於副詞、連接詞、形容詞以及介係詞等核心多益文法題型具有完美無瑕的掌握度。請繼續保持！";
+      } else if (pct >= 80) {
+        title = "實力頂尖！多益高分指日可待 🚀";
+        desc = "優異的表現！您已經熟練地掌握絕大多數語法考點，對於關鍵字詞性與句型語意理解相當靈敏，僅有些微細節需要強化。";
+      } else if (pct >= 60) {
+        title = "表現穩健！持續奠定基礎 👍";
+        desc = "您已經達到了及格標準，對多益文意架構具備一定程度的敏銳度。建議詳細查閱答錯題目的解析，進一步補強文法死角。";
+      } else {
+        title = "重整旗鼓！打底扎根再出發 📚";
+        desc = "別沮喪，這10道題目富含許多經典的片語與關鍵詞彙結構。建議點擊下方的「檢視錯題解析」重新研讀並複習！";
+      }
+
+      feedbackMotivationTitle.innerText = title;
+      feedbackMotivationDesc.innerText = desc;
+
+      buildReviewItems();
+    }
+
+    // List of Completed Questions for Final Review
+    function buildReviewItems() {
+      reviewList.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const record = userSelections[idx] || { typedAnswer: "未作答", isCorrect: false, matchedOption: "" };
+        const isCorrect = record.isCorrect;
+
+        const item = document.createElement('div');
+        item.className = `p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/20 border-emerald-100' : 'bg-rose-50/20 border-rose-100'} transition-all`;
+        
+        item.innerHTML = `
+          <div class="flex items-start justify-between space-x-3 mb-2">
+            <span class="inline-block px-2 py-1 rounded bg-slate-100 text-slate-700 text-xs font-bold font-mono">Q${q.id}</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${isCorrect ? '答對' : '答錯'}
+            </span>
+          </div>
+          <p class="text-sm font-bold text-slate-800 mb-3">${q.text}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
+            <div class="bg-white/60 p-2.5 rounded-lg border border-slate-100">
+              <span class="text-slate-400 block mb-0.5">您的填答</span>
+              <span class="font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${record.typedAnswer || "（空白）"}</span>
+            </div>
+            <div class="bg-white/60 p-2.5 rounded-lg border border-slate-100">
+              <span class="text-slate-400 block mb-0.5">正確答案</span>
+              <span class="font-bold text-indigo-600">(${q.correctOption}) ${q.correctText}</span>
+            </div>
+          </div>
+          <div class="bg-indigo-50/30 p-3 rounded-xl border border-indigo-100/30">
+            <p class="text-xs text-indigo-900 font-bold mb-1">解析重點：</p>
+            <p class="text-xs text-slate-600 leading-relaxed">${q.explanation}</p>
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    // Toggle Review list visibility
+    function toggleReviewSection() {
+      if (reviewSection.classList.contains('hidden')) {
+        reviewSection.classList.remove('hidden');
+        toggleReviewBtn.innerText = "收合題目解析";
+        setTimeout(() => {
+          reviewSection.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+      } else {
+        reviewSection.classList.add('hidden');
+        toggleReviewBtn.innerText = "檢視錯題解析";
+      }
+    }
+
+    // Reset Quiz
+    function restartQuiz() {
+      resultsScreen.classList.add('hidden');
+      reviewSection.classList.add('hidden');
+      toggleReviewBtn.innerText = "檢視錯題解析";
+      startQuiz();
+    }
+  </script>
+</body>
+</html>
